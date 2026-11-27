@@ -44,6 +44,9 @@ Open http://localhost:5173. The API runs on http://localhost:5000.
 
 The repo is connected to Vercel as two services: `frontend/` (Vite) and `backend/` (Express). `vercel.json` routes `/api/*` to the backend and everything else to the frontend. Pushes to `main` deploy automatically.
 
+- GitHub: https://github.com/aliabbas2244/portfolio
+- Live site: https://portfolio-nine-ochre-84.vercel.app
+
 ## Motion notes
 
 - The hero opens with a PCMP-style "Click for Sound" cue: floating code/component tokens react to the pointer with synthesized mechanical-key/component clicks via Web Audio. Nothing plays until you click.
