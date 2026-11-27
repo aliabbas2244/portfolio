@@ -35,10 +35,14 @@ Open http://localhost:5173. The API runs on http://localhost:5000.
 
 ## Before you publish
 
-1. `frontend/src/config/site.js` — replace the name, email, socials and, most importantly, the **two project `url` values**. Optionally add screenshot URLs via `image`.
-2. `backend/.env` — set your real `MONGO_URI`, `CLIENT_URL` and a strong Atlas username/password. Never commit this file.
-3. `frontend/.env` — set `VITE_API_URL` to your deployed backend URL.
-4. Run `npm run build` in `frontend` and deploy `frontend/dist`.
+1. `frontend/src/config/site.js` — all copy, links and image URLs live here.
+2. `backend/.env` — set `MONGO_URI` and a strong Atlas username/password. Never commit this file.
+3. In Vercel, add `MONGO_URI` as a project environment variable for Production and Preview. `CLIENT_URL` is optional; Vercel URLs are allowed by CORS automatically.
+4. The frontend calls `/api` on the same origin. Vite proxies it to `http://localhost:5000` locally; Vercel Services routes it to the Express service in production.
+
+## Deploy
+
+The repo is connected to Vercel as two services: `frontend/` (Vite) and `backend/` (Express). `vercel.json` routes `/api/*` to the backend and everything else to the frontend. Pushes to `main` deploy automatically.
 
 ## Motion notes
 
